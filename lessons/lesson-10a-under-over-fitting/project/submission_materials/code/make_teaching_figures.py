@@ -11,7 +11,7 @@ def require_matplotlib_panel_alignment(*args, **kwargs):
     """图板对齐检查是本地排版辅助；公开版直接保存图。"""
     return None
 
-# Export contract: .pdf + .svg vector, .png preview and .tiff at 600 dpi.
+# 公开仓库默认保存 PNG；论文原始 PDF 已单独归档在 assignment/。
 PROJECT = Path(__file__).resolve().parents[2]
 EVIDENCE = PROJECT / "submission_materials" / "results"
 OUT = PROJECT / "submission_materials" / "figures"
@@ -63,8 +63,7 @@ def save(fig, name, row_groups=None, column_groups=None):
         tolerance_pt=1.5, gutter_tolerance_pt=1.5, strict=True,
         row_groups=row_groups, column_groups=column_groups,
     )
-    for ext, kwargs in [("pdf", {}), ("svg", {}), ("png", {"dpi": 450}), ("tiff", {"dpi": 600})]:
-        fig.savefig(OUT / f"{name}.{ext}", bbox_inches="tight", **kwargs)
+    fig.savefig(OUT / f"{name}.png", dpi=450, bbox_inches="tight")
     plt.close(fig)
 
 

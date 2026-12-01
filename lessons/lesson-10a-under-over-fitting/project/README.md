@@ -1,4 +1,4 @@
-# 第 11 讲：欠拟合与过拟合的识别
+# 第 10 讲a：欠拟合与过拟合的识别
 
 **模型看起来很好，为什么可能是假的？**
 
@@ -24,6 +24,8 @@ python scripts/run_experiments.py --experiment E1
 python scripts/run_experiments.py
 ```
 
-结果写到仓库根目录 `.tmp/lesson11/`，不写入课程目录。实验条件（树深度、样本量、噪声特征数、筛选数、候选数）在脚本顶部，可以修改。默认读取随课程提供的 CSV，不需要联网。
+结果写入 `submission_materials/results/`，图由 `submission_materials/code/make_teaching_figures.py` 生成到 `submission_materials/figures/`。实验条件（树深度、样本量、噪声特征数、筛选数、候选数）在脚本顶部，可以修改。默认读取随课程提供的 CSV，不需要联网。
+
+原始课件内部仍显示“第 11 讲”，这是源课程项目的编号；仓库按提交要求将本模块归档为第 10 讲a。
 
 WDBC 的留出集是验证集，不是独立测试集；E6、E7 是模拟，不代表真实的外部临床验证。

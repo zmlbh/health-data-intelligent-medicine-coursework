@@ -22,4 +22,8 @@ runtime-work/
 research-upgrade/
 article-render/
 article-render-final/
+**/submission_materials/generated/
+**/submission_materials/figures/*.pdf
+**/submission_materials/figures/*.svg
+**/submission_materials/figures/*.tiff
 *.tmp

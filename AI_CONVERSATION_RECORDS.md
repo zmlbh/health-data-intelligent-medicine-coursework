@@ -13,5 +13,7 @@
 | 第 7 课 | 已核验两组 Codex 历史任务 | `lessons/lesson-07-linear-models/ai-records/README.md` |
 | 第 8 课 | 已核验 SVM 作业设计与文献任务 | `lessons/lesson-08-svm/ai-records/README.md` |
 | 第 9 课 | 已核验三组 Ensemble 论文与图表任务 | `lessons/lesson-09-ensemble-bootstrap/ai-records/README.md` |
+| 第 10a 课 | 已核验实验、论文构建与多轮排版任务 | `lessons/lesson-10a-under-over-fitting/ai-records/README.md` |
+| 第 10b 课 | 已核验正则化与验证策略整理任务 | `lessons/lesson-10b-regularization-validation/ai-records/README.md` |
 
 本次公开仓库的整理、证据链、复现说明和自动验收也由 Codex 协助完成。使用者仍需对代码、数值、引用和结论负责。

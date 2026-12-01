@@ -1,10 +1,10 @@
-# 第 11 讲工作单：欠拟合与过拟合的识别
+# 第 10 讲a工作单：欠拟合与过拟合的识别
 
 姓名：____  小组：____  日期：____
 
 这是一份默认模板：可以直接填写，也可以按自己的思路改写，或换成自己的数据集回答同样的问题。课件给出了 5 个核心概念和 Q1–Q8 的主线。每题先写预测，再运行实验，用具体数字回答。
 
-运行方式（在本课目录）：`python scripts/run_experiments.py --experiment E1`（换成 E2…E7 运行其他实验；不加参数则全部运行）。结果 CSV 写在仓库根目录 `.tmp/lesson11/`。实验代码在 `scripts/run_experiments.py`，E1 对应函数 `e1()`，以此类推；树深度、样本量、噪声特征数、筛选数 `K_SELECT`、候选数等条件都在脚本顶部，可以修改。
+运行方式（在本课目录）：`python scripts/run_experiments.py --experiment E1`（换成 E2…E7 运行其他实验；不加参数则全部运行）。结果 CSV 写入 `submission_materials/results/`。实验代码在 `scripts/run_experiments.py`，E1 对应函数 `e1()`，以此类推；树深度、样本量、噪声特征数、筛选数 `K_SELECT`、候选数等条件都在脚本顶部，可以修改。
 
 ## Q1 这个模型是欠拟合还是过拟合？（概念 1–2，E1-A）
 

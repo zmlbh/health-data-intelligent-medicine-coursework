@@ -11,7 +11,7 @@
 先安装：
 
 - Git 2.x
-- 64 位 Python 3.11 或 3.12
+- 64 位 Python 3.10、3.11 或 3.12
 - 可选：JupyterLab 4（运行 notebook 课程时需要）
 
 检查是否安装成功：
@@ -21,7 +21,7 @@ git --version
 python --version
 ```
 
-预期结果：分别显示 Git 版本以及 Python 3.11/3.12。
+预期结果：分别显示 Git 版本以及 Python 3.10-3.12。
 
 ### 2. 克隆并进入仓库
 
@@ -58,13 +58,13 @@ python -m pip install --upgrade pip
 
 ### 4. 先检查仓库是否完整
 
-作用：检查九课是否包含 README、作业、代码、数据、AI 记录和结果。
+作用：检查 11 个课次目录（第 10 讲拆分为 10a、10b）是否包含 README、作业、代码、数据、AI 记录和结果。
 
 ```bash
 python tools/audit_repository.py
 ```
 
-预期结果：九个课次均显示 `reviewable`，并生成 `outputs/repository-audit.csv`。
+预期结果：11 个课次目录均显示 `reviewable`，并生成 `outputs/repository-audit.csv`。
 
 ### 5. 复现第 4 课统计分析（已实际验证）
 
@@ -110,7 +110,7 @@ lessons/lesson-06-naive-bayes/project/review/render-student/
 
 ### 8. 复现其他课程
 
-第 2、3、5、7、8、9 课的具体命令、作用、运行顺序和预期结果均列在 `REPRODUCIBILITY.md`。这些入口已经完成路径和语法检查，但尚未全部在一台全新的电脑上逐课完整运行，因此遇到依赖差异时请按该文件最后的排查顺序处理。
+第 2、3、5、7、8、9、10a、10b 课的具体命令、作用、运行顺序和预期结果均列在 `REPRODUCIBILITY.md`。这些入口已经完成路径和语法检查；已实际试跑的课次会在说明中明确标注，遇到依赖差异时请按该文件最后的排查顺序处理。
 
 复现结束后可以运行 `deactivate` 退出虚拟环境。完整复现原则是：先创建环境，再安装对应课程依赖，随后运行代码，最后把新输出与仓库保存的结果或作业结论进行比较。
 
@@ -128,7 +128,7 @@ lessons/
     assignment/ / project/ / ai-records/
     project/{assets,notebook,scripts}
   lesson-03-dimension-reduction/          # 高维数据、PCA 与 UMAP
-    project/ / ai-records/                # 无正式提交版
+    assignment/ / project/ / ai-records/
     project/{analysis,student-package}
   lesson-04-hypothesis-testing/           # 统计检验与假设设计
     assignment/ / project/ / ai-records/
@@ -148,6 +148,12 @@ lessons/
   lesson-09-ensemble-bootstrap/           # 集成学习与 Bootstrapping
     assignment/ / project/ / ai-records/
     project/{data,data-ctg,scripts,slides,submission_materials}
+  lesson-10a-under-over-fitting/           # 欠拟合与过拟合的识别
+    assignment/ / project/ / ai-records/
+    project/{data,scripts,slides,submission_materials}
+  lesson-10b-regularization-validation/   # 正则化与验证策略
+    assignment/ / project/ / ai-records/
+    project/{data,scripts,slides,submission_materials}
 tools/                                    # 仓库自动验收代码
 outputs/                                  # 自动生成的验收表
 AI_CONVERSATION_RECORDS.md                # 历史 AI 对话记录的补充说明
@@ -165,7 +171,7 @@ EXCLUDED_FROM_PUBLIC_REPOSITORY.txt       # 未公开的缓存、渲染文件和
 
 ## 验收状态
 
-- 可复现：根目录命令可生成 CSV 验收表；第 4、6 课主分析已实际重跑，其他课程入口在 `REPRODUCIBILITY.md` 中列出。
+- 可复现：根目录命令可生成 CSV 验收表；第 4、6、10a、10b 课主分析已实际重跑，其他课程入口在 `REPRODUCIBILITY.md` 中列出。
 - 可追溯：`EVIDENCE_MAP.md` 将最终作业连接到数据、代码和输出。
 - 可审阅：缓存、虚拟环境、密钥类文件和临时渲染目录已排除。
 - 版本化：Git 历史按“初始整理、证据链说明、自动验收、AI 记录与复现增强”分阶段提交。

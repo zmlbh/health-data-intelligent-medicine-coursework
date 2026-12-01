@@ -10,11 +10,12 @@ from docx.enum.section import WD_SECTION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
-BASE = Path(__file__).resolve().parent
-OUT = BASE / "欠拟合与过拟合识别_中文双栏论文.docx"
-EVIDENCE = Path(__file__).resolve().parents[4] / ".tmp" / "lesson11"
-FIG = BASE / "figures" / "teaching"
+BASE = Path(__file__).resolve().parents[1]
+OUT = BASE / "generated" / "欠拟合与过拟合识别_中文双栏论文.docx"
+EVIDENCE = BASE / "results"
+FIG = BASE / "figures"
 OLD_FIG = BASE / "figures"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def font(run, size=9, bold=False):

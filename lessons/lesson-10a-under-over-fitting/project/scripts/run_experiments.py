@@ -1,11 +1,11 @@
-"""第 11 讲实验：欠拟合与过拟合的识别。
+"""第 10 讲a实验：欠拟合与过拟合的识别。
 
 在本课目录运行：
     python scripts/run_experiments.py                  # 运行全部实验
     python scripts/run_experiments.py --experiment E4  # 只运行一个实验
     python scripts/run_experiments.py --prepare        # 重新生成 data/ 下的输入文件（一般不需要）
 
-结果 CSV 写到仓库根目录 .tmp/lesson11/。每个实验对应一个同名小写函数（E1 -> e1()）。
+结果 CSV 写入 submission_materials/results/。每个实验对应一个同名小写函数（E1 -> e1()）。
 想改实验条件时，优先修改下面“可修改的实验条件”，其余条件保持不变再比较。
 """
 from pathlib import Path
@@ -16,7 +16,6 @@ import platform
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.datasets import load_breast_cancer
 from sklearn.feature_selection import SelectKBest, f_classif
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score
@@ -28,7 +27,6 @@ from sklearn.tree import DecisionTreeClassifier
 
 BASE = Path(__file__).resolve().parents[1]   # 本课目录
 DATA = BASE / 'data'
-ROOT = BASE.parents[2]                       # 仓库根目录
 SEED = 1111
 
 # ---- 可修改的实验条件 ----
@@ -47,6 +45,8 @@ def save(rows, name, out):
 
 def prepare():
     """生成课程输入数据。WDBC 来自 sklearn；其余为模拟数据，标签与特征无关。"""
+    from sklearn.datasets import load_breast_cancer
+
     DATA.mkdir(exist_ok=True)
     raw = load_breast_cancer()
     df = pd.DataFrame(raw.data, columns=[s.replace(' ', '_') for s in raw.feature_names])

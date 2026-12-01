@@ -19,15 +19,18 @@ from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 
 
-LESSON = Path(__file__).resolve().parents[1]
-RESULTS = LESSON.parents[2] / ".tmp" / "lesson11"
-OUT = LESSON / "paper_build"
+PROJECT = Path(__file__).resolve().parents[2]
+RESULTS = PROJECT / "submission_materials" / "results"
+OUT = PROJECT / "submission_materials"
 FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
-AUDIT_DIR = Path(r"C:\Users\zml\.codex\skills\nature-figure\scripts")
-sys.path.insert(0, str(AUDIT_DIR))
-from audit_panel_alignment import require_matplotlib_panel_alignment
+try:
+    from audit_panel_alignment import require_matplotlib_panel_alignment
+except ImportError:
+    def require_matplotlib_panel_alignment(*args, **kwargs):
+        """Optional local layout audit; figure generation does not depend on it."""
+        return None
 
 mpl.rcParams.update(
     {
@@ -89,7 +92,7 @@ def save_figure(fig: plt.Figure, stem: str) -> None:
 
 
 def load_wdbc() -> tuple[np.ndarray, np.ndarray]:
-    df = pd.read_csv(LESSON / "data" / "wdbc.csv")
+    df = pd.read_csv(PROJECT / "data" / "wdbc.csv")
     features = [c for c in df.columns if c not in {"sample_id", "malignant", "split"}]
     return df[features].to_numpy(), df["malignant"].to_numpy()
 

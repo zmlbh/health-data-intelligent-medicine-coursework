@@ -1,6 +1,6 @@
 # 实验设计
 
-所有实验固定随机种子 1111，代码在 `scripts/run_experiments.py`，结果写到仓库根目录 `.tmp/lesson11/`。AUC 的阳性类：WDBC 为恶性，模拟数据为 y=1。
+所有实验固定随机种子 1111，代码在 `scripts/run_experiments.py`，结果写入 `submission_materials/results/`。AUC 的阳性类：WDBC 为恶性，模拟数据为 y=1。
 
 ## E1 复杂度、样本量与无关特征（Q1、Q2）
 

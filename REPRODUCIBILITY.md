@@ -6,14 +6,14 @@
 
 - Windows 10/11、macOS 或 Linux
 - Git 2.x
-- Python 3.11 或 3.12 64 位
+- Python 3.10、3.11 或 3.12 64 位
 - PowerShell 7 或 Bash
 - 至少 8 GB 内存和约 3 GB 可用磁盘空间
 - JupyterLab 4，用于运行 notebook
 
 每个课次优先使用其 `project/requirements.txt`。不同课次依赖范围不同，最稳妥的方式是分别建立虚拟环境，避免包版本互相影响。
 
-已实际验证的配置：2026-11-18 在 Windows 64 位、Python 3.12、NumPy 2.5.5、SciPy 1.18.1 下成功执行第 4 课 `analysis.py`，并重新生成 `analysis_results.txt`；第 6 课 `scripts/full_analysis.py` 也已从仓库相对路径成功运行，读取 72 条训练、24 条验证和 24 条测试记录并生成 8 张图。其他课次的完整 notebook 尚未在同一台干净电脑上逐一重跑，不能把保存的输出当作跨环境复现证明。
+已实际验证的配置：2026-11-18 在 Windows 64 位、Python 3.12、NumPy 2.5.5、SciPy 1.18.1 下成功执行第 4 课 `analysis.py`，并重新生成 `analysis_results.txt`；第 6 课 `scripts/full_analysis.py` 也已从仓库相对路径成功运行，读取 72 条训练、24 条验证和 24 条测试记录并生成 8 张图。2026-12-01 在 Windows 64 位、Python 3.10.9、NumPy 1.26.4、Pandas 2.2.3、scikit-learn 1.5.2、Matplotlib 3.9.2 下成功重跑第 10a 的 E1-E7、图4-图8以及第 10b 正则化实验。其他课次的完整 notebook 尚未在同一台干净电脑上逐一重跑，不能把保存的输出当作跨环境复现证明。
 
 ## 2 下载并检查仓库
 
@@ -69,7 +69,7 @@ python -m pip install --upgrade pip
 python tools/audit_repository.py
 ```
 
-预期结果：终端列出 9 个课次并显示 `reviewable`，同时生成 `outputs/repository-audit.csv`。
+预期结果：终端列出 11 个课次目录并显示 `reviewable`，同时生成 `outputs/repository-audit.csv`。
 
 ## 3 各课复现顺序
 
@@ -241,6 +241,52 @@ python tools/audit_repository.py
 
 4. 预期结果：终端输出两套数据的模型指标，并在项目根目录 `.tmp/ensemble/` 下生成临时结果；论文级结果位于 `submission_materials/experiment_results/`。
 5. 复核边界：开发集包含 1,703 个样本，另有 423 个锁定测试特征；不得用锁定测试数据调参。
+
+### 第 10 讲a 欠拟合与过拟合的识别
+
+1. 进入项目并安装依赖：
+
+   ```bash
+   cd lessons/lesson-10a-under-over-fitting/project
+   python -m pip install -r requirements.txt
+   ```
+
+2. 运行 E1-E7 全部实验：
+
+   ```bash
+   python scripts/run_experiments.py
+   ```
+
+   作用：比较模型复杂度、样本量、噪声特征、交叉验证波动、预处理与特征筛选泄露、患者级划分、重复选择和分布变化。
+
+3. 根据实验结果重建教学图：
+
+   ```bash
+   python submission_materials/code/make_teaching_figures.py
+   ```
+
+4. 预期结果：`submission_materials/results/` 中生成 E1-E7 的 CSV 与 `summary.json`，`submission_materials/figures/` 中更新图4-图8。最终提交论文位于 lesson 根目录的 `assignment/欠拟合与过拟合识别.pdf`。
+5. 复核边界：WDBC 是一次公开数据实验；模拟数据用于展示泄露、患者重叠和选择偏差，不能据此估计真实临床发生率。
+
+### 第 10 讲b 正则化与验证策略
+
+1. 进入项目并安装依赖：
+
+   ```bash
+   cd lessons/lesson-10b-regularization-validation/project
+   python -m pip install -r requirements.txt
+   ```
+
+2. 执行正则化与验证策略实验：
+
+   ```bash
+   python scripts/run_regularization.py
+   ```
+
+   作用：只在 398 条训练记录中通过 5 折、3 次重复交叉验证比较 L1/L2 和 6 个 `C` 值，再对 171 条固定验证记录评价一次。
+
+3. 预期结果：重新生成 `submission_materials/regularization_cv.csv`、`selected_model.json` 和 `regularization_validation_curve.png`。
+4. 复核边界：当前没有第 10b 专属原始课件或单独提交的最终答案，仓库只保留缺失说明和可运行实验，不虚构交付文件。
 
 ## 4 结果不一致时的排查顺序
 
