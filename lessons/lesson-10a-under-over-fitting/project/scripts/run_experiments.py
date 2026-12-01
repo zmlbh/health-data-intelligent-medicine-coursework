@@ -293,7 +293,7 @@ def main():
         prepare()
     if not (DATA / 'wdbc.csv').exists():
         raise SystemExit('Missing data: run with --prepare once.')
-    out = ROOT / '.tmp' / 'lesson11'
+    out = BASE / 'submission_materials' / 'results'
     out.mkdir(parents=True, exist_ok=True)
     experiments = {'E1': e1, 'E2': e2, 'E3': e3, 'E4': e4, 'E5': e5, 'E6': e6, 'E7': e7}
     for name, fn in experiments.items():

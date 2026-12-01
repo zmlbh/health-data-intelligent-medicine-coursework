@@ -1,0 +1,10 @@
+{
+  "selected_penalty": "l2",
+  "selected_C": 0.1,
+  "cv_auc_mean": 0.9987831417624521,
+  "cv_auc_sd": 0.0014081673930873347,
+  "fixed_validation_auc": 0.9874415887850467,
+  "train_n": 398,
+  "validation_n": 171,
+  "seed": 1111
+}
