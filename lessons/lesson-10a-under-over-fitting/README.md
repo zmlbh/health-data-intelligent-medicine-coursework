@@ -8,7 +8,8 @@
 - `project/data/`：WDBC真实公开数据以及受控模拟数据；
 - `project/scripts/`：实验和课件构建脚本；
 - `project/slides/`：课程PPT；
-- `project/submission_materials/`：实验图、结果文件和课程论文；
+- `project/assignment/欠拟合与过拟合识别.pdf`：本人提交的课程论文；
+- `project/submission_materials/`：实验图、结果文件和生成脚本；
 - `ai-records/`：清理后的AI协作记录说明。
 
 ## 主要实验
